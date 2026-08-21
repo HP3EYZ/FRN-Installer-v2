@@ -68,14 +68,33 @@ else
     echo "AVISO: server_example.properties no encontrado."
 fi
 
-LOG4J_PATH=$(find "$TMP_DIR" -type f -name "log4j.xml" | head -n 1)
 
-if [ -n "$LOG4J_PATH" ]; then
-    cp "$LOG4J_PATH" "$FRN_DIR/log4j.xml"
-    echo "log4j.xml instalado."
+# ----------------------------------------------------------
+# FRN utiliza log4j_example.xml en el paquete original.
+# El servidor se ejecuta utilizando el archivo log4j.xml.
+# ----------------------------------------------------------
+
+LOG4J_EXAMPLE_PATH=$(find "$TMP_DIR" -type f -name "log4j_example.xml" | head -n 1)
+
+if [ -n "$LOG4J_EXAMPLE_PATH" ]; then
+
+    cp "$LOG4J_EXAMPLE_PATH" "$FRN_DIR/log4j.xml"
+
+    echo "log4j_example.xml encontrado."
+    echo "Instalado como:"
+    echo "$FRN_DIR/log4j.xml"
+
 else
-    echo "AVISO: log4j.xml no encontrado."
+
+    echo "ERROR: log4j_example.xml no encontrado."
+    echo
+    echo "Contenido del paquete descargado:"
+    find "$TMP_DIR" -maxdepth 2 -type f | sort
+    echo
+    exit 1
+
 fi
+
 
 echo
 echo "[6/7] Preparando estructura..."
@@ -83,14 +102,15 @@ echo "[6/7] Preparando estructura..."
 mkdir -p "$FRN_DIR/logs"
 mkdir -p "$FRN_DIR/acl"
 
+chmod 755 "$FRN_DIR/FRN_Server.jar"
+chmod 644 "$FRN_DIR/server_example.properties"
+chmod 644 "$FRN_DIR/log4j.xml"
+
 echo
 echo "[7/7] Limpiando archivos temporales..."
 
 rm -rf "$TMP_DIR"
 rm -f "$ZIP_FILE"
-
-chmod 755 "$FRN_DIR/FRN_Server.jar"
-chmod -R 755 "$FRN_DIR"
 
 echo
 echo "======================================"
@@ -100,9 +120,9 @@ echo "======================================"
 echo
 echo "Archivos principales:"
 
-ls -lh "$FRN_DIR/FRN_Server.jar" 2>/dev/null || true
-ls -lh "$FRN_DIR/server_example.properties" 2>/dev/null || true
-ls -lh "$FRN_DIR/log4j.xml" 2>/dev/null || true
+ls -lh "$FRN_DIR/FRN_Server.jar"
+ls -lh "$FRN_DIR/server_example.properties"
+ls -lh "$FRN_DIR/log4j.xml"
 
 echo
 echo "server.properties será generado posteriormente"
