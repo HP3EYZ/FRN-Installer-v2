@@ -1,0 +1,18 @@
+[Unit]
+Description=FRN Java Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/frnserver
+
+ExecStart=/usr/bin/java -jar /opt/frnserver/FRN_Server.jar -sp /opt/frnserver/server.properties -lp /opt/frnserver/log4j.xml
+
+Restart=on-failure
+RestartSec=5
+
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

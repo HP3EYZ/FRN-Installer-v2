@@ -1,0 +1,113 @@
+# Hinweis: Das "#" ist ein Kommentarzeichen. Der hinter dem Kommentarzeichen folgende Text
+# wird bis zum Zeilenende als Kommentar angesehen. Auf diese Weise können auch nicht benötigte
+# Parameterzeilen unwirksam gemacht werden.
+
+# Note: The "#" is a comment character. The text following the comment character is considered
+# a comment until the end of the line. In this way, parameter lines that are not required can
+# also be made ineffective.
+
+# Stand-alone mode of the Java FRN server to operate it autonomously from any SystemManagerServer
+standalone=yes
+#allowLANAddr=no
+
+# Note: sysman server DE ==> Alternative FRN System
+#sysman_server_addr=sysman.freeradionetwork.de
+#sysman_auth_emailaddr=
+#sysman_auth_password=
+
+# Note: sysman server EU ==> Original FRN System (Edwin, PA7FRN)
+#sysman_server_addr_2=sysman.freeradionetwork.eu
+#sysman_auth_emailaddr_2=
+#sysman_auth_password_2=
+
+# Note: sysman server RU ==> Russian FRN System (Valery Savchuk)
+# Additional note: The address "sysman.lpd-net.ru" of the Russian FRN SystemManagerServer is no longer supported since version 4.12.0 of the Java FRN_Server.
+#sysman_server_addr_3=sysman.lpd-net.ru
+#sysman_auth_emailaddr_3=
+#sysman_auth_password_3=
+
+server_addr=
+server_port=
+#server_port_2=
+#server_port_3=
+server_owner=
+
+#backup_server_addr=
+#backup_server_port=
+#backup_server_addr_2=
+#backup_server_port_2=
+#backup_server_addr_3=
+#backup_server_port_3=
+
+#website=
+
+#xmlFilesDir=./acl
+#client_sotimeout=8000
+#client_txtimeout=650
+#voip_skip_muted_crosslink_clients=yes
+#voip_skip_muted_gateway_clients=yes
+#voip_skip_muted_pconly_clients=no
+
+default_net=World
+
+#########################################################################################################
+# Please note: >>>>> net00 is always the test/parrot room <<<<<<
+#
+# ***Important note**************************************************************************************
+# Please keep the room index once selected, because the same index is also used for the room-related
+# mute/block/admin/access lists!! When the room list is sent to the client, it is sorted alphabetically
+# by room name anyway.
+# *******************************************************************************************************
+#########################################################################################################
+
+net01=World
+#net01_enable=no
+#net01_owner=
+#net01_show_infomessage=acl
+#net01_acl_cl=
+#net01_acl_gw=
+#net01_acl_info=<FONT size="12">Your FRN client type is blocked. Contact the Server Admin for more information.</FONT>
+#net01_bl_regexp=
+#net01_bl_info=<FONT size="12">Your FRN client is blocked. Contact the Server Admin for more information.</FONT>
+net01_tot=180
+#net01_speechpause=3000
+#net01_speechpause_msg=Welcome {callsign} ! Please be sure to keep speech pauses of <b>5 seconds</b> !!
+#net01_parrot_enable=no
+#net01_parrot_startstop_enable=yes
+#net01_unmute=20
+
+
+net02=Experiments
+#net02_enable=no
+#net02_owner=
+#net02_show_infomessage=always
+#net02_acl_cl=
+#net02_acl_gw=
+#net02_acl_info=<FONT size="12">Your FRN client type is blocked. Contact the Server Admin for more information.</FONT>
+#net02_bl_regexp=
+#net02_bl_info=<FONT size="12">Your FRN client is blocked. Contact the Server Admin for more information.</FONT>
+#net02_tot=180
+#net02_speechpause=3000
+#net02_speechpause_msg=Welcome {callsign} ! Please be sure to keep speech pauses of <b>5 seconds</b> !!
+#net02_parrot_enable=yes
+#net02_parrot_startstop_enable=yes
+#net02_unmute=20
+
+
+net03=Private
+#net03_enable=no
+#net03_owner=
+#net03_show_infomessage=acl
+net03_acl_cl=none
+net03_acl_gw=none
+net03_acl_info=<FONT size="12">Your FRN client type is blocked. Contact the Server Admin for more information.</FONT>
+#net03_bl_regexp={regexp}
+#net03_bl_info=<FONT size="12">Your FRN client is blocked. Contact the Server Admin for more information.</FONT>
+#net03_tot=180
+#net03_speechpause=3000
+#net03_speechpause_msg=Welcome {callsign} ! Please be sure to keep speech pauses of <b>5 seconds</b> !!
+#net03_parrot_enable=no
+#net03_parrot_startstop_enable=yes
+#net03_unmute=20
+
+
